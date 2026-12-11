@@ -43,7 +43,7 @@ jobs:
           key: ${{ matrix.php }}-${{ matrix.symfony-versions }}
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           coverage: xdebug
@@ -84,6 +84,6 @@ jobs:
           XDEBUG_MODE=coverage vendor/bin/phpunit
 
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v4.0.1
+        uses: codecov/codecov-action@e0b68c6749509c5f83f984dd99a76a1c1a231044 # v4.0.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
