@@ -114,6 +114,8 @@ final class IamDecoratorDoctrine40Test extends AbstractDoctrineTestCase
         ];
         $driverMock = $this->createMock(Driver::class);
         $connectionMock = $this->createMock(Connection::class);
+        $driverException = new class ('Connection lost') extends Driver\AbstractException {
+        };
 
         $count = 0;
         $driverMock->expects(self::exactly(2))
@@ -123,13 +125,13 @@ final class IamDecoratorDoctrine40Test extends AbstractDoctrineTestCase
                     $params,
                     ['password' => self::TOKEN],
                 ),
-            )->willReturnCallback(function () use ($connectionMock): Connection {
+            )->willReturnCallback(function () use ($connectionMock, $driverException): Connection {
                 $this->count++;
 
                 if (1 === $this->count) {
                     throw new DriverException(
                         new ConnectionLost(
-                            Driver\OCI8\Exception\NonTerminatedStringLiteral::new(1),
+                            $driverException,
                             null,
                         ),
                         new Query('', [], []),
@@ -143,7 +145,7 @@ final class IamDecoratorDoctrine40Test extends AbstractDoctrineTestCase
             ->method('convert')
             ->willReturn(
                 new ConnectionLost(
-                    Driver\OCI8\Exception\NonTerminatedStringLiteral::new(1),
+                    $driverException,
                     null,
                 ),
             );
